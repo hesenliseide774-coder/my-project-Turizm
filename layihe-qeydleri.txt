@@ -1,0 +1,76 @@
+AZTURIZM GUIDE: LAYİHƏ QEYDLƏRİ (yeni söhbətə köçürmək üçün)
+=====================================================================
+
+1. LAYİHƏ NƏDİR
+Şuşa və Xankəndi üzrə turizm platforması (frontend; backend Tuncay və Bağır tərəfindən yazılacaq).
+Sayt Azərbaycan dilində yazılır; interfeys AZ, ENG, RU. Dizayn: yaşıl "təbiət" üslubu (tovillage.az-dan ilham), Poppins şrifti.
+Sayt yerli işləyir: proje/index.html brauzerdə açılır (zip-in içindən açmayın, əvvəlcə çıxarın).
+
+2. FAYL QURULUŞU (proje qovluğu)
+  index.html          ← sayt (yalnız HTML quruluşu)
+  admin.html          ← admin panel (standart parol admin123)
+  biznes.html         ← biznes paneli (otel, qonaq evi, restoran, tur şirkəti, turoperator)
+  data.js, data-susa.js ← məkan datası (Xankəndi / Şuşa)
+  css/style.css       ← saytın bütün dizaynı (rənglər :root-da)
+  css/panel.css       ← admin və biznes panellərinin dizaynı
+  js/config.js        ← ADMIN_EMAILS, AI_ENDPOINT, GOOGLE_MAPS_KEY
+  js/i18n.js          ← bütün tərcümələr
+  js/app.js           ← əsas: naviqasiya (#/ ünvanları), ana səhifə, kəşf et, detal, rəylər, giriş, dəstək, dil/tema
+  js/booking.js       ← rezerv və ödəniş, marşrut paneli
+  js/features.js      ← tur paketləri, fərdi səyahət (3 təklif + Sİ plan), kabinet, xəritə, təhlükəsizlik
+  js/tour-form.js     ← tur paketi forması (admin + biznes)
+  js/api.js           ← backend qatı. API_BASE boşdursa test rejimi (localStorage)
+  js/store.js         ← test rejimi yaddaşı (köhnə admin-store.js)
+  js/demo-data.js     ← DEMO şirkətlər və turlar (yalnız test)
+  assets/logo.png     ← loqo
+  images/             ← şəkillər (dəyişməyib)
+  BACKEND-TAPSIRIQ.md ← backend üçün bütün endpoint-lər
+  Köhnə fayllar (silinə bilər): admin-store.js, api.js (kök qovluqda)
+
+3. SƏHİFƏLƏR (#/ ünvanları)
+  #/ ana səhifə (hero + axtarış kartı: Turlar / Məkanlar / Fərdi səyahət), #/explore, #/place/kat/id, #/tours, #/tour/id,
+  #/custom (3 şirkətdən təklif + Sİ plan), #/map, #/safety, #/account/(overview|bookings|requests|favs|tickets|profile|settings), #/book
+
+4. ARTIQ EDİLƏNLƏR
+- Turist və Biznes girişi ayrıdır. Biznes qeydiyyatı → admin təsdiqi → saytda görünür.
+- Biznes paneli: səhifə (təsvir 3 dildə, şəkillər, koordinat), xidmət/qiymətlər, tur paketləri, gələn sorğular (təklif göndərmə), rezervlər.
+- Tur paketlər: 2 tab (şirkətlər / AzTurizm gündəlik turları). Hamısı DEMO, real qiymət deyil.
+- Fərdi səyahət: turist sorğusu → 3 tur şirkəti → "Gələn təkliflər" müqayisəsi → seçim → avtomatik rezerv → onlayn ödəniş.
+- Rezerv və ödəniş (test rejimində simulyasiya), Rezervlərim, Sevimlilər, Müraciətlərim, hesab, parametrlər (kabinetdə).
+- Dəstək: Sİ/daxili köməkçi → həll etmədikdə "Operatora yönləndir" formu → admin "Müraciətlər"də cavab verir.
+- Xəritə: Google Maps embed (açarsız işləyir; GOOGLE_MAPS_KEY yazıla bilər). Koordinat yoxdursa ad ilə axtarış.
+- Təhlükəsizlik: mina xəbərdarlığı, qaydalar, qadağan zonalar (admin rəsmi mənbə ilə doldurur, hələ boşdur).
+- Admin: rezervlər, bizneslər, tur paketlər, fərdi sorğular, müraciətlər, təhlükəli zonalar, məkanlar (ixrac), istifadəçilər, rəylər, Sİ parametrləri.
+- Demo biznes hesabları (parol demo123): qarabag@demo.az, susa@demo.az, zefer@demo.az, dagevi@demo.az
+
+5. GÖZLƏYƏN İŞLƏR
+- Backend (BACKEND-TAPSIRIQ.md). Şəkil yükləmə serverdə olmalıdır.
+- Qadağan zonaların rəsmi siyahısı. Google Maps açarı. Məkanların koordinatları.
+- Real tur proqramları və qiymətləri (hazırda demo).
+- Şuşa məkanlarının ENG/RU təsvirləri. Şəkilsiz məkanlar.
+
+6. İŞ ÜSLUBU
+- Sahib Azərbaycanca yazır, qısa cavab istəyir. Dəyişikliklər zip ilə verilir; sahib faylları qovluğa çıxarıb əvəz edir, Ctrl+F5.
+
+7. YENİ SÖHBƏTƏ İLK MESAJ
+"Bu, AzTurizm Guide layihəsinin davamıdır. proje qovluğunu zip edib əlavə etdim (images-siz) və layihe-qeydleri.txt. Qeydləri oxu və davam edək: [növbəti iş]."
+
+=== Dekabr 2026 yeniləməsi (yeniliklər sənədi üzrə) ===
+Yeni fayllar:
+- sw.js — offline paket üçün service worker (yalnız https / GitHub Pages-də işləyir, file:// ilə yox)
+- js/map.js — Leaflet + OpenStreetMap xəritəsi, GPS, zona xəbərdarlığı, "Səfəri yüklə"
+- js/today.js — "Bu gün Şuşada / Xankəndidə" (hava Open-Meteo, xəbərlər, açıq məkanlar, günün tövsiyəsi)
+- js/stories.js — səsli bələdçi mətnləri (QARALAMA, tarixçi yoxlamalıdır)
+- js/audio.js — səsli bələdçi pleyeri
+- js/community.js — tələbə yoldaşlar, birgə səyahət, abunə paketləri, mini-təcrübələr, endirimli turlar
+Çıxarılanlar: Google Maps (açar lazım deyil), təhlükəsizlik bölməsindəki "Mənbələr".
+Admin: yeni bölmələr "Bu gün: xəbərlər", "Birgə səyahətlər"; zonaya radius; məkana iş saatı və koordinat; tələbə biletinə baxış.
+Biznes paneli: yeni tiplər "Tələbə yol yoldaşı" (biznes.html#register-student) və "Mini-təcrübə ustası".
+Demo hesablar (parol demo123): usta@demo.az, aysel@demo.az, murad@demo.az + əvvəlkilər.
+Açıq suallar: Plus paketinin məzmunu; "Hazırlıq köməkçisi" nədir.
+
+=== Coin və kolleksiya ===
+- js/rewards.js — check-in pəncərəsi, #/rewards səhifəsi (balans, seriya, kolleksiya, mağaza, kuponlar), QR check-in (#/checkin/<bizId>/<token>)
+- Məkan səhifəsində "Check-in +50" düyməsi; menyu: Daha çox → Coin və kolleksiya
+- Biznes paneli: "QR check-in və kuponlar" (otel, qonaq evi, restoran). Admin: "Coin sistemi".
+- Məkanların koordinatı hələ yoxdur → GPS check-in üçün admin paneldən doldurulmalıdır. Test rejimində "məkandayam kimi yoxla" düyməsi var (real serverdə görünmür).
